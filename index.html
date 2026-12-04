@@ -1710,9 +1710,15 @@ blocks:[
 'In this example, 10 is stored in the memory location named val.',
 'An int commonly occupies 4 bytes on the systems shown in these notes.'
 ]},
-{type:'sub',title:'Questions',items:[
-'What is the difference between a constant and a variable?',
-'Is a constant variable and a variable the same?'
+{type:'qaQuestions',title:'Questions and Answers',questions:[
+{question:'What is the difference between a constant and a variable?',answer:[
+'A constant is a value that does not change during program execution.',
+'A variable is a named memory location whose value can be changed during program execution.'
+],code:'const int MAX = 10;  // constant value\nint age = 20;       // variable\nage = 21;           // value can be changed'},
+{question:'Is a constant variable and a variable the same?',answer:[
+'No. A normal variable can be modified during program execution.',
+'A constant variable is declared using the const keyword. It is still a variable (an object with a data type), but its value cannot be modified through that name after initialization.'
+],code:'const int limit = 100;  // constant variable\nint count = 0;          // normal variable\ncount = 1;              // valid\n// limit = 200;         // invalid: cannot modify a const object'}
 ]}
 ]
 },
