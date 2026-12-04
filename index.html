@@ -244,6 +244,9 @@ button{font:inherit;cursor:pointer}
 }
 
 .side-nav button{
+    display:flex;
+    align-items:flex-start;
+    gap:8px;
     background:transparent;
     border:0;
     border-left:2px solid transparent;
@@ -256,6 +259,17 @@ button{font:inherit;cursor:pointer}
     transition:.18s;
 }
 
+.side-nav button.nav-child{
+    margin-left:14px;
+    width:calc(100% - 14px);
+    padding-left:12px;
+    font-size:11px;
+}
+.side-nav .nav-number{
+    flex:0 0 20px;
+    color:#999;
+    font-variant-numeric:tabular-nums;
+}
 .side-nav button:hover{
     background:#f5f5f5;
     color:#111;
@@ -505,6 +519,34 @@ button{font:inherit;cursor:pointer}
 }
 
 .terminal .prompt{color:#b9d6bd}
+
+/* CONSTANTS CLASSIFICATION DIAGRAM */
+.constants-diagram{background:#fff;border:1px solid #e6e6e6;border-radius:8px;padding:30px 24px 24px;margin-bottom:12px;color:#222}
+.constants-branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;gap:18px;padding-top:22px}
+.constants-branches:before{content:"";position:absolute;height:1px;background:#777;top:0;left:16.66%;right:16.66%}
+.constants-branches:after{content:"";position:absolute;height:22px;width:1px;background:#777;top:-22px;left:50%}
+.constants-branch{display:flex;flex-direction:column;align-items:center;position:relative;min-width:0}
+.constants-branch:before{content:"";position:absolute;height:22px;width:1px;background:#777;top:-22px;left:50%}
+.diagram-node{border:1px solid #d7d7d7;border-radius:5px;background:#fff;min-width:125px;text-align:center;padding:10px 14px;font-size:13px}
+.numeric-subbranches{display:grid;grid-template-columns:1fr 1fr;gap:14px;position:relative;padding-top:30px;margin-top:0;width:min(390px,100%)}
+.numeric-subbranches:before{content:"";position:absolute;top:0;left:25%;right:25%;height:1px;background:#777}
+.numeric-subbranch{display:flex;flex-direction:column;align-items:center;position:relative;min-width:0}
+.numeric-subbranch:before{content:"";position:absolute;top:-30px;height:30px;width:1px;background:#777;left:50%}
+.numeric-subbranch .diagram-node{min-width:0;width:100%;max-width:165px}
+.integer-child-list{border-left:1px solid #777;align-self:flex-start;margin:8px 0 0 7px;padding:2px 0 2px 17px;display:grid;gap:8px;font-size:13px;line-height:1.4}
+.integer-child-list div:before{content:"→";margin-right:8px;color:#555}
+@media(max-width:600px){.constants-diagram{padding:24px 9px}.constants-branches{gap:5px}.constants-branch>.diagram-node{min-width:0;width:100%;padding:9px 3px;font-size:11px}.numeric-subbranches{gap:5px;width:100%;padding-top:24px}.numeric-subbranch:before{top:-24px;height:24px}.numeric-subbranch .diagram-node{font-size:10px;padding:8px 3px}.integer-child-list{font-size:10px;padding-left:8px;margin-left:2px;gap:6px}}
+.numeric-constants-box{border:1px solid #d9d9d9;border-radius:8px;padding:20px;margin:12px 0 16px}
+.numeric-rules-box,.numeric-type-box{border:1px solid #e1e1e1;border-radius:7px;padding:14px;margin-top:12px;background:#fff}
+.numeric-type-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;align-items:start}
+.numeric-type-box{margin-top:0;background:#fafafa}
+.nested-heading{font-weight:650;font-size:14px;margin-bottom:8px;color:#242424}
+.integer-systems-inside{display:grid;gap:8px;margin-top:10px}
+.integer-systems-inside .integer-system{border:1px solid #e5e5e5;border-radius:6px;padding:12px;background:#fff}
+.integer-systems-inside .integer-system-title{font-weight:650;margin-bottom:6px}
+.numeric-constants-box ul{padding-left:20px;margin:7px 0;line-height:1.7}
+.numeric-constants-box p{line-height:1.7;margin:7px 0}
+@media(max-width:700px){.numeric-type-grid{grid-template-columns:1fr}.numeric-constants-box{padding:13px}.numeric-type-box{padding:11px}}
 
 /* FLOW */
 
@@ -926,6 +968,12 @@ td:first-child{font-family:ui-monospace,monospace;color:#111;font-weight:600}
         line-height:1.4;
     }
 
+    .side-nav button.nav-child{
+        margin-left:14px;
+        width:calc(100% - 14px);
+        padding-left:12px;
+    }
+
     .side-nav button.active{
         background:#171717;
         color:#fff;
@@ -1233,6 +1281,87 @@ td:first-child{font-family:ui-monospace,monospace;color:#111;font-weight:600}
     }
 }
 
+
+
+/* Redrawn notebook memory diagrams (HTML/CSS, not screenshots) */
+.memory-diagram-card{background:#fff;border:1px solid #e6e6e6;border-radius:8px;padding:18px;margin:0 0 14px;overflow:hidden;color:#242424}
+.memory-diagram-card .subhead{margin:0 0 14px;font-weight:650}
+.memory-drawing{font-family:Georgia,'Times New Roman',serif;color:#222}
+.exec-memory-layout{display:grid;grid-template-columns:minmax(92px,1fr) 22px minmax(95px,1fr) 22px minmax(88px,.8fr) minmax(210px,2fr);gap:8px;align-items:center;max-width:820px;margin:4px auto 0}
+.exec-memory-layout .outer-label{font-size:14px;line-height:1.35;text-align:center;font-style:italic}
+.exec-memory-layout .brace{height:205px;border-left:2px solid #333;position:relative;margin-left:9px}
+.exec-memory-layout .brace:before,.exec-memory-layout .brace:after{content:'';position:absolute;left:0;width:12px;border-top:2px solid #333}
+.exec-memory-layout .brace:before{top:0}.exec-memory-layout .brace:after{bottom:0}
+.exec-stack{border:2px solid #333;display:flex;flex-direction:column;min-height:205px}
+.exec-stack-row{flex:1;min-height:62px;border-bottom:1.5px solid #333;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;letter-spacing:.2px}
+.exec-stack-row:last-child{border-bottom:0}
+.exec-stack-row small{display:block;font-size:11px;font-weight:400;margin-top:3px}
+.exec-labels{font-size:13px;line-height:1.5;display:grid;gap:9px}
+.exec-labels div{position:relative;padding-left:13px}
+.exec-labels div:before{content:'→';position:absolute;left:0;top:0}
+.exec-labels .size-note{font-style:italic;text-align:center;padding:0 0 4px}
+.exec-labels .size-note:before{content:''}
+.process-memory-layout{display:grid;grid-template-columns:minmax(100px,1fr) 24px minmax(112px,1fr) minmax(110px,1fr);gap:8px;align-items:center;max-width:760px;margin:4px auto 0}
+.process-left{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-height:270px}
+.process-brace{height:250px;width:13px;border-left:2px solid #333;position:relative}
+.process-brace:before,.process-brace:after{content:'';position:absolute;left:0;width:10px;border-top:2px solid #333}
+.process-brace:before{top:0}.process-brace:after{bottom:0}
+.process-left-label{font-size:13px;line-height:1.4;text-align:center;font-style:italic;max-width:76px}
+.process-stack{border:2px solid #333;display:flex;flex-direction:column;min-height:270px}
+.process-stack-row{flex:1;min-height:42px;border-bottom:1.5px solid #333;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600}
+.process-stack-row:last-child{border-bottom:0}
+.process-labels{font-size:13px;line-height:1.5;display:flex;flex-direction:column;justify-content:space-around;min-height:270px}
+.process-labels div{position:relative;padding-left:14px;display:flex;align-items:center;gap:8px;min-height:34px}
+.process-labels div:before{content:'←';position:absolute;left:0}
+.process-growth{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:700;white-space:nowrap;color:#222}
+.process-growth .growth-arrow{font-size:24px;line-height:1;font-family:Arial,sans-serif}
+.process-growth.stack-growth .growth-arrow{transform:translateY(1px)}
+.process-growth.heap-growth .growth-arrow{transform:translateY(-1px)}
+.process-kernel{grid-column:2 / 5;text-align:center;font-size:12px;font-style:italic;border-top:1px dashed #777;padding-top:7px;margin-top:5px}
+.memory-diagram-caption{font-size:11px;color:#777;margin-top:12px;text-align:center}
+@media(max-width:650px){
+ .memory-diagram-card{padding:12px}
+ .exec-memory-layout{grid-template-columns:76px 12px 82px 12px 72px minmax(120px,1fr);gap:4px}
+ .exec-memory-layout .outer-label,.process-left-label{font-size:11px}
+ .exec-labels,.process-labels{font-size:10px;line-height:1.35}
+ .exec-stack-row{font-size:12px;min-height:55px}.exec-stack-row small{font-size:9px}
+ .process-memory-layout{grid-template-columns:72px 12px 84px minmax(95px,1fr);gap:4px}
+ .process-stack-row{font-size:11px;min-height:38px}
+}
+
+/* Previous notebook screenshot styles removed */
+.note-diagram-card{
+    background:#fff;
+    border:1px solid #e6e6e6;
+    border-radius:8px;
+    padding:18px;
+    margin-bottom:12px;
+}
+.note-diagram-card .subhead{margin-bottom:12px}
+.note-diagram-image{
+    display:block;
+    width:100%;
+    height:auto;
+    max-height:560px;
+    object-fit:contain;
+    border-radius:4px;
+    background:#fafafa;
+}
+.note-diagram-caption{
+    color:#777;
+    font-size:11px;
+    line-height:1.6;
+    margin-top:10px;
+}
+
+</style>
+
+<style>
+.qa-questions .qa-item{margin-top:20px;padding-top:16px;border-top:1px solid var(--line,#ddd)}
+.qa-questions .qa-item:first-of-type{margin-top:12px}
+.qa-questions ol{padding-left:22px;line-height:1.7}
+.qa-questions li{margin:7px 0}
+.qa-questions .code-block{white-space:pre-wrap}
 </style>
 </head>
 <body>
@@ -1538,7 +1667,181 @@ blocks:[
 {type:'sub',title:'Type examples',code:'#include <stdint.h>\n\nuint8_t smallValue = 10;\nuint16_t mediumValue = 36000;\nint8_t signedSmall = -50;\nint16_t signedMedium = -30000;'},
 {type:'callout',text:'Use fixed-width integer types such as uint8_t and int16_t from stdint.h when your program requires a specific integer width.'}
 ]
+},
+{
+title:'Constants',
+intro:'Constant is a value which does not change during program execution. They are three types of constants.',
+blocks:[
+{type:'constantsDiagram'},
+{type:'numericConstants',title:'Numeric Constants',text:'Numeric constants consist of numeric digits which may or may not have a decimal point.',rules:['Should have at least one numeric digit.','Should not allow spaces, commas and other special characters within numeric constants.','+ve / -ve, but it will be default +ve.'],integer:{title:'Integer Constants',text:'Numeric constants without the decimal point are called integer constants. There are 3 types based on number system:',systems:[
+{title:'Decimal (Base 10)',text:'Valid digits: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9.',items:['Valid: 0, 123, 8946, 1086200, 987654320, 123456789.','Invalid: 12.5 — decimal point; 2,5 — comma; 2#25 — special character; 0123 — starts with 0, so it is octal; 9 854 — space between digits.']},
+{title:'Hexadecimal (Base 16)',text:'Use prefix “0x” (zero x) to represent hexadecimal values. Valid digits: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, A, B, C, D, E, F.',items:['Valid: 0x1A, 0x1a, 0x1FC, 0x1FFF, 0xFFFF, 0xABCDEF, 0x0.','Invalid: 0xX — no extra digit; 0xG68 — G is not a hexadecimal digit; 0x1A.2 — decimal point; 0x1A 2 — space; 0x1#2 — special character.']},
+{title:'Octal (Base 8)',text:'Use prefix “0” (zero) to represent octal values. Valid digits: 0, 1, 2, 3, 4, 5, 6, 7.',items:['Valid: 00, 0135, 0762, 0777, 0.','Invalid: 0825 — 8 is not an octal digit; 0193 — 9 is not an octal digit; 01.32 — decimal point; 013 2 — space; 013#2 — special character.']}
+],usage:['Decimal values are basically used for arithmetic operations.','Hexadecimal values are basically used to represent the address of the memory location.','Octal values are basically used to store permissions of data objects; it could be files, inter-process communication (IPC).'],example:'int a = 10;\nint b = 0x10;\nint c = 010;\nprintf(\"%d\", a);  // 10\nprintf(\"%d\", b);  // 10\nprintf(\"%d\", c);  // 10',defaultTypes:['Default integer type is decimal.','10 → signed','10U → unsigned','10L → long int','10LL → long long int','0xFFU → unsigned hexadecimal value.']},real:{title:'Real / Floating Point Constants',text:'Numeric constants with the decimal point are called real / floating point constants. Floating point values are represented in two ways: normal notation and exponential notation.',notationTitle:'Normal and Exponential Notation',notation:['2680000.00 → 2.68 × 10⁶ → 2.68e+6','0.000000765 → 7.65 × 10⁻⁷ → 7.65e-7','For a large value, the decimal point shifts to the first non-zero digit towards the left.','For a small value, the decimal point shifts to the first non-zero digit towards the right.']}} ,
+{type:'sub',title:'Character Constants',text:'Character constants are the ASCII characters within single quotes. Each ASCII character is associated with an ASCII value.',items:['Valid: ‘a’, ‘A’, ‘#’, ‘1’, ‘0’, ‘\\\\n’, ‘\\\\0’.','Invalid: a, 1, 0, “a”, “abc”.','Each character occupies 1 byte of memory.']},
+{type:'sub',title:'String Constants',text:'A group of characters enclosed within double quotes.',items:['Examples: “Hello”, “123”, “hello world”, “A”, “”.','“” is a null string.']},
+{type:'sub',title:'Difference Between Character and String Constants',items:['‘0’ → ASCII character constant → ASCII value → char constant → 1 byte.','“0” → String constant → 2 bytes.','‘a’ → Character constant → 1 byte.','“a” → String constant → 2 bytes.']},
+{type:'sub',title:'How Many Ways Are Used to Define Constants?',items:['Using const keyword.','Using #define.']},
+{type:'sub',title:'Using #define',text:'#define is a preprocessor directive. The preprocessor processes and substitutes text before compilation. It is used for a constant / macro with a symbolic value. No memory occupies during runtime.',code:'#define MAX 10'},
+{type:'qaQuestions',title:'Questions and Answers',questions:[
+{question:'What is the difference between constant and #define?',answer:['const is a C keyword used to declare an object whose value cannot be changed through that name. It has a data type and is checked by the compiler.','#define is a preprocessor directive used to define a macro or symbolic value. The preprocessor substitutes it before compilation; it has no data type.'],code:'const int MAX = 10;\n#define MAX_VALUE 10'},
+{question:'Where do we use const and #define in an embedded system?',answer:['const: Used for values that the program should only read, such as fixed configuration values and lookup tables.','Example: const int sensor_limit = 100;','#define: Used for symbolic values such as register addresses, bit masks and pin numbers.','Example: #define LED_PIN 5'],code:'const int sensor_limit = 100;\n#define LED_PIN 5'},
+{question:'What is the difference between constant and volatile?',answer:['const: Prevents the program from modifying the object through that name. It is used for read-only values.','volatile: Tells the compiler that the value may change unexpectedly outside the normal program flow. The compiler must perform the required reads and writes rather than assuming the value stays unchanged.','volatile is commonly used with hardware registers and variables shared with an interrupt service routine.'],code:'const int MAX = 100;\nvolatile int sensor_value;'}
+]}
+]
 }
+,
+{
+title:'Variables',
+intro:'Variables are identifiers used to store values. A variable is a name given to a memory location.',
+blocks:[
+{type:'list',items:[
+'Variables are identifiers.',
+'Variables are used to store values.',
+'Variables are names given to memory locations.',
+'A variable must be declared before it is used in a program.',
+'A variable cannot be used directly in a program as a literal / constant.',
+'Declaration of a variable specifies its name and data type.',
+'Variables can hold multiple values over time, but store only one value at a time.',
+'The value of a variable can be changed throughout program execution.'
+]},
+{type:'sub',title:'Declaration of a Variable',text:'The data type specifies the type of value, and the variable name identifies the memory location.',code:'int val;  // declaration of variable\n\nint val = 10;  // declaration with initialization'},
+{type:'sub',title:'Initialization of a Variable',text:'Initialization means assigning a value to a variable at the time of declaration.',code:'int val = 10;',items:[
+'In this example, 10 is stored in the memory location named val.',
+'An int commonly occupies 4 bytes on the systems shown in these notes.'
+]},
+{type:'sub',title:'Questions',items:[
+'What is the difference between a constant and a variable?',
+'Is a constant variable and a variable the same?'
+]}
+]
+},
+{
+title:'Types of Variables',
+intro:'The notes classify variables into local, global, register and static variables.',
+blocks:[
+{type:'sub',title:'1. Global Variables',text:'Variables declared outside a function are called global variables.',items:[
+'Global variables can be accessed from different places in the program, subject to their scope and visibility.',
+'A global variable without an explicit initializer is initialized to zero.'
+],code:'int x = 0;  // initialized global variable\nint y;       // uninitialized global variable'},
+{type:'sub',title:'2. Local / Automatic Variables',text:'A variable declared inside a function is called a local or automatic variable.',items:[
+'Local variables can be accessed within the function in which they are declared.',
+'Local variables declared without an initializer have an indeterminate value.'
+],code:'void display(void)\n{\n    int a = 10;  // local / automatic variable\n}'},
+{type:'sub',title:'3. Register Variables',text:'The register storage-class specifier requests that a variable be stored in a CPU register, if possible.',code:'int main(void)\n{\n    register int c = 20;\n}'},
+{type:'sub',title:'4. Static Variables',items:[
+'Static variables can be classified as local static variables and global-scope static variables.'
+],code:'void display(void)\n{\n    static int count = 0;  // local static variable\n}'},
+{type:'sub',title:'Variable Examples from the Notes',code:'int x = 0;  // initialized global variable\nint y;       // uninitialized global variable\n\nint main(void)\n{\n    register int c = 20;  // register variable\n    int a = 10;           // local / automatic variable\n    display();\n}\n\nvoid display(void)\n{\n    short int b = 0;      // local variable\n    int j = 20;           // local variable\n}'}
+]
+},
+{
+title:'Compilation Process',
+intro:'Compilation is the process of converting a human-readable C source code file into machine code / an executable file.',
+blocks:[
+{type:'sub',title:'What Is Compilation?',text:'A compiler is a software tool used to convert human-readable source code into machine code.',code:'C source code  →  compiler  →  machine code / executable'},
+{type:'sub',title:'GCC (GNU Compiler Collection)',text:'GCC is the GNU Compiler Collection, an open-source compiler collection from the GNU Project.',items:[
+'GCC is free and open source.',
+'It is portable and supports different hardware architectures.',
+'It supports cross-compilation.'
+]},
+{type:'sub',title:'Types of Compilers',items:[
+'Native compiler: Compiles code and runs the generated program on the same machine.',
+'Cross compiler: Generates an executable or image on one machine that is intended to run on another machine.'
+]},
+{type:'flow',items:['C source file — sample.c','Preprocessing — sample.i','Compilation — sample.s','Assembly — sample.o','Linking — a.out (executable file)']},
+{type:'sub',title:'Four Compilation Stages',items:[
+'1. Preprocessing stage',
+'2. Compilation stage',
+'3. Assembly stage',
+'4. Linking stage'
+]},
+{type:'sub',title:'1. Preprocessing Stage',text:'Input: sample.c. Output: sample.i. The -E option stops after preprocessing.',code:'$ gcc -E sample.c > sample.i',items:[
+'Expands header files.',
+'Replaces macro names with their values (symbolic constants).',
+'Removes comments.',
+'Handles conditional compilation directives such as #if, #ifdef, #ifndef, #elif, #else and #endif.'
+]},
+{type:'sub',title:'2. Compilation Stage',text:'Input: sample.i (preprocessed C source). Output: sample.s (assembly file). The -S option stops after the compilation stage.',code:'$ gcc -S sample.i',items:[
+'Lexical analysis',
+'Syntactical analysis',
+'Semantic analysis',
+'Intermediate code generation',
+'Code optimization',
+'Code generation'
+]},
+{type:'sub',title:'3. Assembly Stage',text:'Input: sample.s (assembly code). Output: sample.o (object / machine-code file). The -c option stops after assembly and does not link.',code:'$ gcc -c sample.s'},
+{type:'sub',title:'4. Linking Stage',text:'The linker combines object files with required libraries to generate an executable file. Linking can be static or dynamic.',code:'$ gcc -o a.out sample.o\n\n# Custom executable file name\n$ gcc sample.c -o sample',items:[
+'Input: sample.o (object file) and required libraries.',
+'Output: a.out (executable file) by default when no output name is specified.',
+'The final executable is stored in secondary storage such as an HDD or SSD.'
+]},
+{type:'sub',title:'Questions',items:[
+'What is the difference between a compiler and an interpreter?',
+'Which compiler is commonly used in embedded systems, and why?'
+]}
+]
+},
+{ 
+title:'Executable File and Memory Layout',
+intro:'An executable file contains information arranged into sections. When it runs, the operating system creates a process memory layout.',
+blocks:[
+{type:'sub',title:'Memory Sections of an Executable File',items:[
+'.text / code section: Contains the machine code / instructions of the program.',
+'.data section: Contains initialized global and static variables.',
+'.bss section: Contains uninitialized global and static variables.'
+]},
+{type:'executableMemoryDiagram',title:'Diagram: Memory Layout of Executable'},
+{type:'sub',title:'Process Memory Layout',text:'A process uses user-space memory and operating-system-managed kernel space. The user-space layout commonly includes these regions:',items:[
+'Stack: Stores function call frames and local variables.',
+'Heap: Used for dynamic memory allocation during program execution.',
+'.bss: Stores uninitialized global and static data.',
+'.data: Stores initialized global and static data.',
+'.text / code: Stores program instructions.'
+]},
+{type:'processMemoryDiagram',title:'Diagram: Process Memory Layout'},
+{type:'callout',text:'The code, data and BSS sections have sizes determined by the program image. Stack and heap usage can change while the program runs.'}
+]
+},
+{
+title:'Program and Process',
+blocks:[
+{type:'sub',title:'Difference Between Program and Process',items:[
+'Program: An executable file stored in secondary memory.',
+'Process: A program that is currently executing.',
+'During execution, the operating system loads the program into the process address space in RAM.',
+'During execution, the process uses memory segments such as stack and heap.',
+'The stack segment contains memory for function calls and local variables.',
+'The heap segment is used for dynamic memory allocation.',
+'The size of the code, data and BSS sections is fixed for a given executable image, while stack and heap usage can change during execution.'
+]}
+]
+},
+{
+title:'Stack and Heap Memory',
+blocks:[
+{type:'sub',title:'Why Does the Stack Change?',items:[
+'When a function is called, a block of memory called a stack frame is created on the stack.',
+'Every active function call has its own stack frame.',
+'As function calls are added, stack usage grows (in the memory layout shown in the notes, it grows downwards).',
+'A stack frame is removed when the function finishes execution and returns.',
+'Deep or repeated recursive function calls can cause stack overflow.'
+]},
+{type:'sub',title:'Why Does the Heap Change?',items:[
+'When an application requires dynamic memory, it is allocated from the heap using dynamic memory allocation (DMA) functions.',
+'Examples of allocation functions: malloc(), calloc() and realloc().',
+'As dynamic memory is allocated, heap usage increases (upwards in the memory layout shown in the notes).',
+'Allocated memory should be released using free() when it is no longer needed.'
+],code:'ptr = malloc(size);\n/* use the allocated memory */\nfree(ptr);'},
+{type:'sub',title:'What Happens During Stack and Heap Collision?',text:'A stack and heap collision can occur when stack growth and heap growth use up the available address space between them.',items:[
+'Stack overflow can occur because of deep or repeated recursive function calls.',
+'Heap exhaustion can occur when dynamic memory allocation cannot be satisfied, for example because allocated memory is not deallocated.',
+'If the stack and heap grow into the same region, the process can run out of available memory and fail.'
+]}
+]
+}
+
+
 ];
 
 function esc(s){
@@ -1575,6 +1878,51 @@ window.scrollTo(0,0);
 }
 
 function renderBlock(b){
+if(b.type==='executableMemoryDiagram')return `<div class="memory-diagram-card"><div class="subhead">${esc(b.title)}</div><div class="memory-drawing exec-memory-layout" role="img" aria-label="Program memory layout diagram with BSS, data and code sections"><div class="outer-label">Program<br>memory<br>layout</div><div class="brace"></div><div class="outer-label">Memory layout<br>of executable</div><div class="brace"></div><div><div class="exec-labels"><div class="size-note">Shows memory size information</div></div><div class="exec-stack"><div class="exec-stack-row">.bss</div><div class="exec-stack-row">.data</div><div class="exec-stack-row">.code / text</div></div></div><div class="exec-labels" style="grid-column:6;"><div>.bss → contains memory for uninitialized global variables</div><div>.data → contains memory for initialized global variables</div><div>.code / text → contains memory of compiled program instructions</div></div></div><div class="memory-diagram-caption">Redrawn with editable HTML elements to match the notebook diagram.</div></div>`;
+if(b.type==='processMemoryDiagram')return `<div class="memory-diagram-card"><div class="subhead">${esc(b.title)}</div><div class="memory-drawing process-memory-layout" role="img" aria-label="Process memory layout showing stack, heap, BSS, data and code in user space and kernel space"><div class="process-left"><div class="process-left-label">Process<br>memory<br>layout</div><div class="process-brace"></div><div class="process-left-label">User<br>space</div></div><div></div><div class="process-stack"><div class="process-stack-row">Stack</div><div class="process-stack-row">Heap</div><div class="process-stack-row">BSS</div><div class="process-stack-row">Data</div><div class="process-stack-row">Code</div></div><div class="process-labels"><div>Stack <span class="process-growth stack-growth"><span class="growth-arrow">↓</span><span>grows down</span></span></div><div>Heap <span class="process-growth heap-growth"><span class="growth-arrow">↑</span><span>grows up</span></span></div><div>BSS</div><div>Data</div><div>Code</div></div><div class="process-kernel">Kernel space · RAM</div></div><div class="memory-diagram-caption">Redrawn with editable HTML elements to match the notebook diagram.</div></div>`;
+
+if(b.type==='constantsDiagram')return `<div class="constants-diagram" aria-label="Types of constants diagram">
+    <div class="constants-branches">
+        <div class="constants-branch numeric-branch">
+            <div class="diagram-node">Numeric</div>
+            <div class="numeric-subbranches">
+                <div class="numeric-subbranch integer-subbranch">
+                    <div class="diagram-node">Integer</div>
+                    <div class="integer-child-list"><div>Decimal</div><div>Hexadecimal</div><div>Octal</div></div>
+                </div>
+                <div class="numeric-subbranch"><div class="diagram-node real-node">Floating Point / Real</div></div>
+            </div>
+        </div>
+        <div class="constants-branch"><div class="diagram-node">Character</div></div>
+        <div class="constants-branch"><div class="diagram-node">String</div></div>
+    </div>
+</div>`;
+if(b.type==='numericConstants')return `<div class="paper numeric-constants-box">
+    <div class="subhead">${esc(b.title)}</div><p>${esc(b.text)}</p>
+    <div class="numeric-rules-box"><div class="nested-heading">Rules for Numeric Constants</div><ul>${b.rules.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div class="numeric-type-grid">
+      <div class="numeric-type-box"><div class="nested-heading">${esc(b.integer.title)}</div><p>${esc(b.integer.text)}</p>
+        <div class="integer-systems-inside">${b.integer.systems.map(system=>`<div class="integer-system"><div class="integer-system-title">${esc(system.title)}</div><p>${esc(system.text)}</p><ul>${system.items.map(item=>`<li>${esc(item)}</li>`).join('')}</ul></div>`).join('')}</div>
+        <div class="numeric-rules-box"><div class="nested-heading">Where Do We Use Integer Constants in Embedded Systems?</div><ul>${b.integer.usage.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+        <pre class="code code-block">${esc(b.integer.example)}</pre>
+        <div class="numeric-rules-box"><div class="nested-heading">Default Integer Type</div><ul>${b.integer.defaultTypes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+      </div>
+      <div class="numeric-type-box"><div class="nested-heading">${esc(b.real.title)}</div><p>${esc(b.real.text)}</p>
+        <div class="numeric-rules-box"><div class="nested-heading">${esc(b.real.notationTitle)}</div><ul>${b.real.notation.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+      </div>
+    </div>
+</div>`;
+
+if(b.type==='qaQuestions')return `<div class="paper qa-questions"><div class="subhead">${esc(b.title)}</div>${b.questions.map((q,i)=>`<div class="qa-item"><div class="nested-heading">Q${i+1}. ${esc(q.question)}</div><ol>${q.answer.map(a=>`<li>${esc(a)}</li>`).join('')}</ol><pre class="code code-block">${esc(q.code)}</pre></div>`).join('')}</div>`;
+
+if(b.type==='integerSystems')return `<div class="paper integer-systems">
+    <div class="subhead">${esc(b.title)}</div><p>${esc(b.text)}</p>
+    ${b.systems.map(system=>`<div class="integer-system">
+        <div class="integer-system-title">${esc(system.title)}</div><p>${esc(system.text)}</p>
+        <ul>${system.items.map(item=>`<li>${esc(item)}</li>`).join('')}</ul>
+    </div>`).join('')}
+</div>`;
+
 if(b.type==='p')return `<div class="paper"><p>${esc(b.text)}</p></div>`;
 
 if(b.type==='list')return `<div class="paper"><ul>${b.items.map(x=>`<li>${Array.isArray(x)?`<strong>${esc(x[0])}</strong> — ${esc(x[1])}. ${esc(x[2])}`:esc(x)}</li>`).join('')}</ul></div>`;
@@ -1602,20 +1950,32 @@ return '';
 }
 
 function buildCNav(){
-const main=[0,1,2,3];
-return main.map((i,n)=>`<button type="button" data-section-index="${i}" class="${n===0?'active':''}">${String(n+1).padStart(2,'0')} &nbsp; ${esc(cSections[i].title)}</button>`).join('');
+// Sidebar shows only main topics. The serial numbers retain the full notebook order:
+// 07 is nested under Variables; 09, 10 and 11 are nested under Compilation Process.
+const entries=[
+  {index:0,number:'01'},
+  {index:1,number:'02'},
+  {index:2,number:'03'},
+  {index:3,number:'04'},
+  {index:10,number:'05'},
+  {index:11,number:'06'},
+  {index:13,number:'07'}
+];
+return entries.map((entry,n)=>`<button type="button" data-section-index="${entry.index}" class="${n===0?'active':''}"><span class="nav-number">${entry.number}</span><span>${esc(cSections[entry.index].title)}</span></button>`).join('');
 }
 
 function setActiveTopic(index){
     const dataTypeSections=[3,4,5,6,7,8,9];
+    const parentFor={
+        12:11, // Types of Variables belongs under Variables (06)
+        14:13, // Executable File and Memory Layout belongs under Compilation Process (07)
+        15:13, // Program and Process belongs under Compilation Process (07)
+        16:13  // Stack and Heap Memory belongs under Compilation Process (07)
+    };
 
     document.querySelectorAll('.side-nav [data-section-index]').forEach(button=>{
         const target=Number(button.dataset.sectionIndex);
-
-        const active=activeBook==='c'
-            ? (target===3 ? dataTypeSections.includes(index) : target===index)
-            : target===index;
-
+        const active=target===index || parentFor[index]===target || (target===3 && dataTypeSections.includes(index));
         button.classList.toggle('active',active);
     });
 }
@@ -1653,7 +2013,7 @@ ${sections.map((s,i)=>`
 <h2>${esc(s.title)}</h2>
 </div>
 ${s.intro?`<div class="paper"><p>${esc(s.intro)}</p></div>`:''}
-${isC && i >= 4
+${isC && i >= 4 && i <= 9
     ? `<div class="datatype-box">${s.blocks.map(renderBlock).join('')}</div>`
     : s.blocks.map(renderBlock).join('')}
 </section>`).join('')}
