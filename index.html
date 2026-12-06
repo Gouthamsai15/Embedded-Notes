@@ -1362,6 +1362,276 @@ td:first-child{font-family:ui-monospace,monospace;color:#111;font-weight:600}
 .qa-questions ol{padding-left:22px;line-height:1.7}
 .qa-questions li{margin:7px 0}
 .qa-questions .code-block{white-space:pre-wrap}
+
+/* C PROGRAMMING CATEGORY PAGE */
+
+.c-menu-page,
+.pattern-page{
+    min-height:100svh;
+    background:#fff;
+}
+
+.c-menu-content{
+    width:min(850px,100%);
+    margin:0 auto;
+    padding:70px 24px;
+}
+
+.c-menu-heading{
+    margin-bottom:35px;
+}
+
+.c-menu-heading h1{
+    font-family:var(--serif);
+    font-size:clamp(36px,6vw,52px);
+    font-weight:400;
+    letter-spacing:-.04em;
+    margin:14px 0 8px;
+}
+
+.c-menu-heading p{
+    font-size:13px;
+    color:#888;
+}
+
+.c-menu-buttons{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px;
+}
+
+.c-menu-card{
+    position:relative;
+    min-height:180px;
+    padding:25px;
+    background:#fff;
+    border:1px solid #dedede;
+    border-radius:8px;
+    text-align:left;
+    color:#171717;
+    transition:.2s;
+}
+
+.c-menu-card:hover{
+    border-color:#171717;
+    transform:translateY(-3px);
+    box-shadow:0 12px 30px #0000000a;
+}
+
+.c-menu-card .menu-icon{
+    font-size:23px;
+    margin-bottom:25px;
+}
+
+.c-menu-card h2{
+    font-family:var(--serif);
+    font-size:27px;
+    font-weight:400;
+    margin:0 0 8px;
+}
+
+.c-menu-card p{
+    font-size:12px;
+    color:#888;
+    margin:0;
+}
+
+.c-menu-card .menu-arrow{
+    position:absolute;
+    top:22px;
+    right:23px;
+    font-size:19px;
+}
+
+.menu-back{
+    border:1px solid #dedede;
+    background:#fff;
+    padding:9px 14px;
+    border-radius:6px;
+    font-size:12px;
+}
+
+.pattern-empty{
+    min-height:300px;
+    display:grid;
+    place-items:center;
+    border:1px solid #e6e6e6;
+    border-radius:8px;
+    color:#999;
+    font-size:13px;
+}
+
+@media(max-width:760px){
+    .c-menu-content{
+        padding:35px 17px;
+    }
+
+    .c-menu-heading{
+        margin-bottom:25px;
+    }
+
+    .c-menu-heading h1{
+        font-size:36px;
+    }
+
+    .c-menu-buttons{
+        grid-template-columns:1fr;
+        gap:11px;
+    }
+
+    .c-menu-card{
+        min-height:135px;
+        padding:18px;
+    }
+
+    .c-menu-card .menu-icon{
+        margin-bottom:15px;
+        font-size:20px;
+    }
+
+    .c-menu-card h2{
+        font-size:24px;
+    }
+}
+/* PATTERN PROGRAMMING */
+
+.pattern-code-area{
+    margin-top:12px;
+}
+
+.show-code-btn{
+    border:1px solid #dedede;
+    background:#fff;
+    color:#222;
+    border-radius:6px;
+    padding:10px 16px;
+    font-size:12px;
+    transition:.2s;
+}
+
+.show-code-btn:hover{
+    border-color:#171717;
+    background:#f7f7f7;
+}
+
+.pattern-code{
+    display:block;
+    width:100%;
+    margin-top:12px;
+    white-space:pre;
+    overflow-x:auto;
+    line-height:1.7;
+}
+
+/* C syntax highlighting */
+.pattern-code{
+    background:#111827;
+    border:1px solid #263244;
+    color:#e5e7eb;
+    border-radius:8px;
+    padding:18px 20px;
+    tab-size:4;
+}
+.pattern-code .c-preprocessor{color:#c084fc}
+.pattern-code .c-keyword{color:#60a5fa;font-weight:600}
+.pattern-code .c-type{color:#34d399}
+.pattern-code .c-string{color:#fbbf24}
+.pattern-code .c-comment{color:#94a3b8;font-style:italic}
+.pattern-code .c-number{color:#fb923c}
+.pattern-code .c-function{color:#67e8f9}
+
+.pattern-output .code{
+    display:block;
+    width:100%;
+    overflow-x:auto;
+}
+
+.pattern-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.pattern-toolbar input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    border: 1px solid #e2e2e2;
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 12px;
+    outline: none;
+    background: #fff;
+}
+
+.pattern-toolbar input:focus { border-color: #777; }
+
+.pattern-filter-btn {
+    border: 1px solid #dedede;
+    background: #fff;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.pattern-filter-panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 14px;
+    padding: 16px;
+    margin-bottom: 18px;
+    border: 1px solid #dedede;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.pattern-filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1;
+    min-width: 180px;
+}
+
+.pattern-filter-field label {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.pattern-filter-field select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #dedede;
+    border-radius: 5px;
+    background: #fff;
+}
+
+.pattern-filter-panel button {
+    padding: 10px 14px;
+    border: 1px solid #dedede;
+    background: #fff;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+@media(max-width:600px) {
+    .pattern-toolbar {
+        gap: 7px;
+    }
+
+    .pattern-filter-panel {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pattern-filter-field {
+        width: 100%;
+    }
+}
+
 </style>
 </head>
 <body>
@@ -1388,15 +1658,73 @@ td:first-child{font-family:ui-monospace,monospace;color:#111;font-weight:600}
     </div>
 </div>
 <div class="home-foot">A quiet place to learn</div>
+
 </main>
 
+<!-- C PROGRAMMING CATEGORY PAGE -->
+<div id="cMenu" class="c-menu-page hidden">
+
+    <header class="topbar">
+        <div class="top-brand">Study Notebook<span style="color:#aaa">.</span></div>
+        <button class="menu-back" onclick="goHome()">← Back</button>
+    </header>
+
+    <div class="c-menu-content">
+
+        <div class="c-menu-heading">
+            <div class="eyebrow">02 / PROGRAMMING</div>
+            <h1>C Programming</h1>
+            <p>Select a learning section.</p>
+        </div>
+
+        <div class="c-menu-buttons">
+
+            <button class="c-menu-card" onclick="openCTheory()">
+                <span class="menu-arrow">↗</span>
+                <div class="menu-icon">📖</div>
+                <h2>Theory</h2>
+                <p>C programming concepts and handwritten notes.</p>
+            </button>
+
+            <button class="c-menu-card" onclick="openCPatterns()">
+                <span class="menu-arrow">↗</span>
+                <div class="menu-icon">⌘</div>
+                <h2>Patterns</h2>
+                <p>C pattern programming questions.</p>
+            </button>
+
+        </div>
+    </div>
+</div>
+
+<!-- PATTERNS PAGE -->
+<div id="patternPage" class="pattern-page hidden">
+
+    <header class="topbar">
+        <div class="top-brand">Study Notebook<span style="color:#aaa">.</span></div>
+        <button class="menu-back" onclick="openCMenu()">← Back</button>
+    </header>
+
+    <div class="c-menu-content">
+        <div class="c-menu-heading">
+            <div class="eyebrow">02 / PROGRAMMING</div>
+            <h1>Patterns</h1>
+        </div>
+
+        <div class="pattern-empty">
+            No pattern questions added yet.
+        </div>
+    </div>
+</div>
+
 <div id="book" class="notebook hidden">
+
 <header class="topbar">
     <div class="top-brand">Study Notebook<span style="color:#aaa">.</span></div>
     <div class="top-actions">
         <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Open topics menu">☰ Menu</button>
         <span id="subjectLabel" class="subject-label"></span>
-        <button class="back" onclick="goHome()">← Back</button>
+        <button class="back" onclick="goBackFromBook()">← Back</button>
     </div>
 </header>
 <div class="layout">
@@ -1868,19 +2196,100 @@ function closeMobileMenu(){
 let activeBook='linux';
 let sectionObserver=null;
 
+
 function openBook(id){
-activeBook=id;
-document.getElementById('home').classList.add('hidden');
-document.getElementById('book').classList.remove('hidden');
-renderBook();
-window.scrollTo(0,0);
+
+    activeBook=id;
+
+    document.getElementById('home').classList.add('hidden');
+    document.getElementById('book').classList.add('hidden');
+    document.getElementById('cMenu').classList.add('hidden');
+    document.getElementById('patternPage').classList.add('hidden');
+
+    if(id==='c'){
+        openCMenu();
+        return;
+    }
+
+    document.getElementById('book').classList.remove('hidden');
+
+    renderBook();
+    window.scrollTo(0,0);
 }
 
+function openCMenu(){
+
+    document.getElementById('home').classList.add('hidden');
+    document.getElementById('book').classList.add('hidden');
+    document.getElementById('patternPage').classList.add('hidden');
+
+    document.getElementById('cMenu').classList.remove('hidden');
+
+    window.scrollTo(0,0);
+}
+
+function openCTheory(){
+
+    document.getElementById('cMenu').classList.add('hidden');
+    document.getElementById('patternPage').classList.add('hidden');
+
+    document.getElementById('book').classList.remove('hidden');
+
+    activeBook='c';
+
+    renderBook();
+    window.scrollTo(0,0);
+}
+
+function openCPatterns(){
+
+    document.getElementById('home').classList.add('hidden');
+    document.getElementById('cMenu').classList.add('hidden');
+    document.getElementById('patternPage').classList.add('hidden');
+
+    document.getElementById('book').classList.remove('hidden');
+
+    activeBook = 'patterns';
+    activePatternType='star';
+    renderPatternsBook();
+
+    window.scrollTo(0,0);
+}
+
+
+
 function goHome(){
-if(sectionObserver)sectionObserver.disconnect();
-document.getElementById('book').classList.add('hidden');
-document.getElementById('home').classList.remove('hidden');
-window.scrollTo(0,0);
+
+    if(sectionObserver){
+        sectionObserver.disconnect();
+    }
+
+    closeMobileMenu();
+
+    document.getElementById('book').classList.add('hidden');
+    document.getElementById('cMenu').classList.add('hidden');
+    document.getElementById('patternPage').classList.add('hidden');
+
+    document.getElementById('home').classList.remove('hidden');
+
+    window.scrollTo(0,0);
+}
+
+function goBackFromBook(){
+
+    if(sectionObserver){
+        sectionObserver.disconnect();
+    }
+
+    closeMobileMenu();
+
+    document.getElementById('book').classList.add('hidden');
+
+    if(activeBook === 'c' || activeBook === 'patterns'){
+    openCMenu();
+}else{
+    goHome();
+}
 }
 
 function renderBlock(b){
@@ -1986,6 +2395,20 @@ function setActiveTopic(index){
     });
 }
 
+function filterSections(query){
+    const term=String(query||'').toLowerCase().trim();
+    const sections=[...document.querySelectorAll('#sections .section')];
+    let visibleCount=0;
+    sections.forEach(section=>{
+        const text=(section.dataset.search||section.textContent||'').toLowerCase();
+        const matches=text.includes(term);
+        section.style.display=matches?'':'none';
+        if(matches)visibleCount++;
+    });
+    const empty=document.getElementById('noResults');
+    if(empty)empty.classList.toggle('hidden',visibleCount!==0);
+}
+
 function renderBook(){
 const isC=activeBook==='c';
 const sections=isC?cSections:linuxSections;
@@ -2056,16 +2479,729 @@ if(index>=0)setActiveTopic(index);
 topicSections.forEach(section=>sectionObserver.observe(section));
 }
 
-function filterSections(q){
-let shown=0;
-document.querySelectorAll('#sections .section').forEach(s=>{
-const match=s.dataset.search.includes(q.toLowerCase())||
-s.innerText.toLowerCase().includes(q.toLowerCase());
-s.classList.toggle('hidden',!match);
-if(match)shown++;
-});
-document.getElementById('noResults').classList.toggle('hidden',shown>0);
+/* =========================================
+   VERIFIED C STAR PATTERN ENGINE
+   All examples use n = 5. The displayed C program
+   prints the exact same generated matrix.
+========================================= */
+const patternLevels = [
+  { name: "Level 1 – Very Basic", start: 1, end: 11 },
+  { name: "Level 2 – Basic Triangles", start: 12, end: 21 },
+  { name: "Level 3 – Intermediate Patterns", start: 22, end: 31 },
+  { name: "Level 4 – Advanced Patterns", start: 32, end: 41 },
+  { name: "Level 5 – Hard & Tricky Patterns", start: 42, end: 57 }
+];
+
+const patternNames = [
+  "Single Star", "Horizontal Line", "Vertical Line", "Solid Square", "Hollow Square",
+  "Increasing Right-Angled Triangle", "Decreasing Right-Angled Triangle", "Left-Aligned Triangle", "Right-Aligned Triangle", "Inverted Left-Aligned Triangle", "Inverted Right-Aligned Triangle",
+  "Half Pyramid", "Inverted Half Pyramid", "Full Pyramid", "Inverted Full Pyramid", "Hollow Right-Angled Triangle", "Hollow Inverted Right-Angled Triangle", "Hollow Left-Aligned Triangle", "Hollow Right-Aligned Triangle", "Hollow Pyramid", "Hollow Inverted Pyramid",
+  "Solid Rectangle", "Hollow Rectangle", "Solid Rhombus", "Hollow Rhombus", "Parallelogram", "Hollow Parallelogram", "Solid Diamond", "Hollow Diamond", "Half Diamond", "Inverted Half Diamond",
+  "Butterfly Pattern", "Hollow Butterfly Pattern", "Hourglass Pattern", "Sandglass Pattern", "Solid Arrow Pattern", "Hollow Arrow Pattern", "Plus (+) Pattern", "X Pattern", "Cross Pattern", "Double Cross Pattern",
+  "Right-Left Mirrored Triangle", "Double Pyramid", "Double Inverted Pyramid", "Pyramid with Hollow Center", "Diamond with Hollow Center", "Hollow Hourglass", "Hollow Sandglass", "Wing Pattern", "Bow Tie Pattern", "Zigzag Pattern", "Wave Pattern", "Spiral Star Pattern", "Concentric Square Pattern", "Complex Butterfly Pattern", "Combined Diamond and Pyramid", "Advanced Symmetrical Star Pattern"
+];
+
+function getPatternLevelNumber(index) {
+  const number = index + 1;
+  if (number <= 11) return "1";
+  if (number <= 21) return "2";
+  if (number <= 31) return "3";
+  if (number <= 41) return "4";
+  return "5";
 }
+function getPatternLevel(index) {
+  const level = patternLevels.find(x => Number(getPatternLevelNumber(index)) === patternLevels.indexOf(x) + 1);
+  return level ? level.name : patternLevels[0].name;
+}
+function getPatternTopic(name) {
+  const n = name.toLowerCase();
+  if (n === "single star") return "star";
+  if (n.includes("line")) return "line";
+  if (n.includes("square")) return "square";
+  if (n.includes("triangle")) return "triangle";
+  if (n.includes("pyramid")) return "pyramid";
+  if (n.includes("rectangle")) return "rectangle";
+  if (n.includes("rhombus")) return "rhombus";
+  if (n.includes("parallelogram")) return "parallelogram";
+  if (n.includes("diamond")) return "diamond";
+  if (n.includes("butterfly")) return "butterfly";
+  if (n.includes("hourglass") || n.includes("sandglass")) return "hourglass";
+  if (n.includes("arrow")) return "arrow";
+  if (n.includes("cross") || n.includes("plus")) return "cross";
+  if (n.includes("zigzag") || n.includes("wave")) return "zigzag";
+  return "other";
+}
+
+function getPatternGrid(id, n = 5) {
+  const mid = Math.floor(n / 2);
+  let rows = n, cols = n;
+  if (id === 1) { rows = 1; cols = 1; }
+  else if (id === 2) { rows = 1; cols = n; }
+  else if (id === 3) { rows = n; cols = 1; }
+  else if (id >= 14 && id <= 21) { rows = n; cols = 2*n-1; }
+  else if (id === 22 || id === 23) { rows = n; cols = 2*n; }
+  else if (id >= 24 && id <= 27) { rows = n; cols = 2*n-1; }
+  else if (id === 28 || id === 29 || (id >= 32 && id <= 41) || (id >= 43 && id <= 57)) { rows = 2*n-1; cols = 2*n-1; }
+  else if (id === 30 || id === 31) { rows = 2*n-1; cols = n; }
+  else if (id === 42) { rows = n; cols = 2*n-1; }
+  else if ([42].includes(id)) { rows = n; cols = 2*n-1; }
+
+  const star = (r,c) => {
+    const d = Math.abs(c - Math.floor(cols/2));
+    const edge = r === 0 || r === rows-1 || c === 0 || c === cols-1;
+    switch (id) {
+      case 1: return r === 0 && c === 0;
+      case 2: case 3: case 4: return true;
+      case 5: return edge;
+      case 6: return c <= r;
+      case 7: return c < n-r;
+      case 8: return c >= n-1-r;
+      case 9: return c >= r;
+      case 10: return c < n-r;
+      case 11: return c >= n-1-r;
+      case 12: return c <= r;
+      case 13: return c < n-r;
+      case 14: return Math.abs(c-(n-1)) <= r;
+      case 15: return Math.abs(c-(n-1)) <= n-1-r;
+      case 16: return c===0 || c===r;
+      case 17: return c===0 || c===n-1-r;
+      case 18: return c===0 || c===r || r===n-1;
+      case 19: return c===n-1-r || c===n-1;
+      case 20: return Math.abs(c-(n-1))===r || r===n-1;
+      case 21: return Math.abs(c-(n-1))===n-1-r || r===0;
+      case 22: return true;
+      case 23: return r===0 || r===n-1 || c===0 || c===2*n-1;
+      case 24: return c>=n-1-r && c<=2*n-2-r;
+      case 25: return c===n-1-r || c===2*n-2-r;
+      case 26: return c>=n-1-r && c<=2*n-2-r;
+      case 27: return c===n-1-r || c===2*n-2-r;
+      case 28: return Math.abs(c-(n-1)) <= (r<n ? r : 2*n-2-r);
+      case 29: return Math.abs(c-(n-1)) === (r<n ? r : 2*n-2-r);
+      case 30: return c < (r<n ? r+1 : 2*n-1-r);
+      case 31: return c < (r<n ? n-r : r-n+1);
+      case 32: return c<=r || c>=2*n-2-r;
+      case 33: return (c===r || c===2*n-2-r || r===0 || r===2*n-2);
+      case 34: return c>=r && c<=2*n-2-r;
+      case 35: return c>=n-1-r && c<=n-1+r;
+      case 36: return r<=mid ? (c>=n-1-r && c<=n-1+r) : (c===mid || c===n-1);
+      case 37: return r<=mid ? (c===mid || c===n-1-r || c===n-1+r) : (c===mid);
+      case 38: return r===mid || c===mid;
+      case 39: return r===c || r+c===2*n-2;
+      case 40: return r===mid || c===mid || r===c || r+c===2*n-2;
+      case 41: return r===c || r+c===2*n-2 || r===mid;
+      case 42: return c===r || c===2*n-2-r;
+      case 43: return Math.abs(c-(n-1)) <= (r<n ? r : 2*n-2-r);
+      case 44: return Math.abs(c-(n-1)) <= (r<n ? n-1-r : r-(n-1));
+      case 45: return Math.abs(c-(n-1)) === (r<n ? r : 2*n-2-r) || Math.abs(c-(n-1)) === (r<n ? n-1-r : r-(n-1));
+      case 46: return Math.abs(c-(n-1)) === (r<n ? r : 2*n-2-r);
+      case 47: return Math.abs(c-(n-1)) === (r<n ? n-1-r : r-(n-1));
+      case 48: return (c===r || c===2*n-2-r || r===mid || c===mid);
+      case 49: return c===r || c===2*n-2-r || c===0 || c===2*n-2;
+      case 50: return c===r || c===2*n-2-r || c===mid;
+      case 51: return (r===mid || c===mid || Math.abs(r-mid)===Math.abs(c-mid));
+      case 52: return (r===1 && (c===2 || c===3 || c===5 || c===6)) || (r===2 && (c===1 || c===4 || c===7)) || (r===3 && (c>=2 && c<=6)) || (r===4 && (c>=3 && c<=5)) || (r===5 && c===4);
+      case 53: return c===0 || (r===0 && c>=0 && c<=n-1) || (r===1 && c>=0 && c<=n-2) || (r===2 && c>=0 && c<=n-3);
+      case 54: return r<=n-1 && Math.abs(c-(n-1))<=r && ((r+c)%2===0 || r===n-1);
+      case 55: return (r<=n && Math.abs(c-(n-1))<=Math.max(0,Math.floor(r/2))) || (r>n && c===n-1);
+      case 56: return r===n-1 || c===n-1 || r===c || r+c===2*n-2 || Math.abs(r-(n-1))===1 || Math.abs(c-(n-1))===1;
+      case 57: return Math.abs(c-(n-1))<=Math.min(r,2*n-2-r) || Math.abs(c-(n-1))===Math.max(0,Math.min(r,2*n-2-r)-1);
+      default: return false;
+    }
+  };
+  const grid=[];
+  for(let r=0;r<rows;r++){
+    let line='';
+    for(let c=0;c<cols;c++) line += star(r,c) ? '* ' : '  ';
+    grid.push(line.trimEnd());
+  }
+  return grid;
+}
+function getPatternOutput(id,n=5){ return getPatternGrid(id,n).join('\n'); }
+function getPatternCCode(id){
+  if(id===1){
+    return `#include <stdio.h>
+
+int main()
+{
+    printf("*");
+
+    return 0;
+}`;
+  }
+  const simplePrograms = {
+    1: `#include <stdio.h>
+
+int main()
+{
+    printf("*\\n");
+    return 0;
+}` ,
+    2: `#include <stdio.h>
+
+int main()
+{
+    int n = 5;
+
+    for (int i = 1; i <= n; i++)
+        printf("* ");
+
+    return 0;
+}` ,
+    3: `#include <stdio.h>
+
+int main()
+{
+    int n = 5;
+
+    for (int i = 1; i <= n; i++)
+        printf("*\\n");
+
+    return 0;
+}` ,
+    4: `#include <stdio.h>
+
+int main()
+{
+    int n = 5;
+
+    for (int i = 1; i <= n; i++)
+    {
+        for (int j = 1; j <= n; j++)
+            printf("* ");
+        printf("\\n");
+    }
+
+    return 0;
+}`
+  };
+  if (simplePrograms[id]) return simplePrograms[id];
+
+  const dimensions = {
+    22: ['n', '2 * n'], 23: ['n', '2 * n'],
+    14: ['n', '2 * n - 1'], 15: ['n', '2 * n - 1'],
+    16: ['n', '2 * n - 1'], 17: ['n', '2 * n - 1'], 18: ['n', '2 * n - 1'], 19: ['n', '2 * n - 1'],
+    20: ['n', '2 * n - 1'], 21: ['n', '2 * n - 1'],
+    24: ['n', '2 * n - 1'], 25: ['n', '2 * n - 1'],
+    26: ['n', '2 * n - 1'], 27: ['n', '2 * n - 1'],
+    28: ['2 * n - 1', '2 * n - 1'], 29: ['2 * n - 1', '2 * n - 1'],
+    30: ['2 * n - 1', 'n'], 31: ['2 * n - 1', 'n'],
+    32: ['2 * n - 1', '2 * n - 1'], 33: ['2 * n - 1', '2 * n - 1'],
+    34: ['2 * n - 1', '2 * n - 1'], 35: ['2 * n - 1', '2 * n - 1'],
+    36: ['2 * n - 1', '2 * n - 1'], 37: ['2 * n - 1', '2 * n - 1'],
+    38: ['2 * n - 1', '2 * n - 1'], 39: ['2 * n - 1', '2 * n - 1'],
+    40: ['2 * n - 1', '2 * n - 1'], 41: ['2 * n - 1', '2 * n - 1'],
+    42: ['n', '2 * n - 1'],
+    43: ['2 * n - 1', '2 * n - 1'], 44: ['2 * n - 1', '2 * n - 1'],
+    45: ['2 * n - 1', '2 * n - 1'], 46: ['2 * n - 1', '2 * n - 1'],
+    47: ['2 * n - 1', '2 * n - 1'], 48: ['2 * n - 1', '2 * n - 1'],
+    49: ['2 * n - 1', '2 * n - 1'], 50: ['2 * n - 1', '2 * n - 1'],
+    51: ['2 * n - 1', '2 * n - 1'], 52: ['2 * n - 1', '2 * n - 1'],
+    53: ['2 * n - 1', '2 * n - 1'], 54: ['2 * n - 1', '2 * n - 1'],
+    55: ['2 * n - 1', '2 * n - 1'], 56: ['2 * n - 1', '2 * n - 1'],
+    57: ['2 * n - 1', '2 * n - 1']
+  };
+  const conditions = {
+    5: 'r == 0 || r == rows - 1 || c == 0 || c == columns - 1',
+    6: 'c <= r',
+    7: 'c < n - r',
+    8: 'c >= n - 1 - r',
+    9: 'c >= r',
+    10: 'c < n - r',
+    11: 'c >= n - 1 - r',
+    12: 'c <= r',
+    13: 'c < n - r',
+    14: 'c >= n - 1 - r && c <= n - 1 + r',
+    15: 'c >= r && c <= 2 * n - 2 - r',
+    16: 'c == 0 || c == r',
+    17: 'c == 0 || c == n - 1 - r',
+    18: 'c == 0 || c == r || r == n - 1',
+    19: 'c == n - 1 - r || c == n - 1',
+    20: 'abs(c - (n - 1)) == r || r == n - 1',
+    21: 'abs(c - (n - 1)) == n - 1 - r || r == 0',
+    22: '1',
+    23: 'r == 0 || r == n - 1 || c == 0 || c == 2 * n - 1',
+    24: 'c >= n - 1 - r && c <= 2 * n - 2 - r',
+    25: 'c == n - 1 - r || c == 2 * n - 2 - r',
+    26: 'c >= n - 1 - r && c <= 2 * n - 2 - r',
+    27: 'c == n - 1 - r || c == 2 * n - 2 - r',
+    28: 'c >= n - 1 - radius && c <= n - 1 + radius',
+    29: 'c == n - 1 - radius || c == n - 1 + radius',
+    30: 'c < (r < n ? r + 1 : 2 * n - 1 - r)',
+    31: 'c < (r < n ? n - r : r - n + 1)',
+    32: 'c <= r || c >= 2 * n - 2 - r',
+    33: 'c == r || c == 2 * n - 2 - r || r == 0 || r == 2 * n - 2',
+    34: 'c >= r && c <= 2 * n - 2 - r',
+    35: 'c >= n - 1 - r && c <= n - 1 + r',
+    36: 'r <= mid ? (c >= n - 1 - r && c <= n - 1 + r) : (c == mid || c == n - 1)',
+    37: 'r <= mid ? (c == mid || c == n - 1 - r || c == n - 1 + r) : (c == mid)',
+    38: 'r == mid || c == mid',
+    39: 'r == c || r + c == 2 * n - 2',
+    40: 'r == mid || c == mid || r == c || r + c == 2 * n - 2',
+    41: 'r == c || r + c == 2 * n - 2 || r == mid',
+    42: 'c == r || c == 2 * n - 2 - r',
+    43: 'c >= n - 1 - radius && c <= n - 1 + radius',
+    44: 'abs(c - (n - 1)) <= innerRadius',
+    45: 'abs(c - (n - 1)) == radius || abs(c - (n - 1)) == innerRadius',
+    46: 'abs(c - (n - 1)) == radius',
+    47: 'abs(c - (n - 1)) == innerRadius',
+    48: 'c == r || c == 2 * n - 2 - r || r == mid || c == mid',
+    49: 'c == r || c == 2 * n - 2 - r || c == 0 || c == 2 * n - 2',
+    50: 'c == r || c == 2 * n - 2 - r || c == mid',
+    51: 'r == mid || c == mid || abs(r - mid) == abs(c - mid)',
+    52: '(r == 1 && (c == 2 || c == 3 || c == 5 || c == 6)) || (r == 2 && (c == 1 || c == 4 || c == 7)) || (r == 3 && c >= 2 && c <= 6) || (r == 4 && c >= 3 && c <= 5) || (r == 5 && c == 4)',
+    53: 'c == 0 || (r == 0 && c <= n - 1) || (r == 1 && c <= n - 2) || (r == 2 && c <= n - 3)',
+    54: 'r <= n - 1 && abs(c - (n - 1)) <= r && ((r + c) % 2 == 0 || r == n - 1)',
+    55: '(r <= n && abs(c - (n - 1)) <= r / 2) || (r > n && c == n - 1)',
+    56: 'r == n - 1 || c == n - 1 || r == c || r + c == 2 * n - 2 || abs(r - (n - 1)) == 1 || abs(c - (n - 1)) == 1',
+    57: 'abs(c - (n - 1)) <= radius || abs(c - (n - 1)) == (radius > 0 ? radius - 1 : 0)'
+  };
+  const [rowCount, columnCount] = dimensions[id] || ['n', 'n'];
+  const condition = conditions[id] || '0';
+  const needsAbs = /abs\(/.test(condition);
+  const radiusLine = [28,29,43,45,46,57].includes(id)
+    ? '            int radius = r < n ? r : 2 * n - 2 - r;\n' : '';
+  const innerRadiusLine = [44,45,47].includes(id)
+    ? '            int innerRadius = r < n ? n - 1 - r : r - (n - 1);\n' : '';
+  const needsMid = [36,37,38,40,41,48,50,51].includes(id);
+  return `#include <stdio.h>
+${needsAbs ? '#include <stdlib.h>\n' : ''}
+int main()
+{
+    int n = 5;
+    int rows = ${rowCount};
+    int columns = ${columnCount};
+${needsMid ? '    int mid = n / 2;\n' : ''}
+
+    for (int r = 0; r < rows; r++)
+    {
+        for (int c = 0; c < columns; c++)
+        {
+${radiusLine}${innerRadiusLine}            if (${condition})
+                printf("* ");
+            else
+                printf("  ");
+        }
+        printf("\\n");
+    }
+
+    return 0;
+}`;
+}
+
+/* =========================================
+   NUMBER PATTERNS
+========================================= */
+const numberPatternNames = [
+"Single Number","Horizontal Number Line","Vertical Number Line","Solid Number Square","Hollow Number Square",
+"Repeated Number Triangle","Increasing Number Triangle","Decreasing Number Triangle","Row Number Triangle","Column Number Triangle",
+"Right-Aligned Number Triangle","Inverted Right-Aligned Number Triangle","Left-Aligned Number Triangle","Inverted Left-Aligned Number Triangle","Number Half Pyramid","Inverted Number Half Pyramid","Repeated Row Number Pyramid","Increasing Number Pyramid","Decreasing Number Pyramid","Inverted Number Pyramid",
+"Floyd's Triangle","Reverse Floyd's Triangle","Continuous Number Triangle","Number Rectangle","Hollow Number Rectangle","Number Pyramid","Inverted Number Pyramid","Palindromic Number Triangle","Palindromic Number Pyramid","Number Diamond",
+"Hollow Number Triangle","Hollow Number Pyramid","Hollow Number Diamond","Number Butterfly","Number Hourglass","Number Sandglass","Number Rhombus","Number Parallelogram","Pascal's Triangle","Binary Number Triangle",
+"Concentric Number Square","Spiral Number Square","Zigzag Number Pattern","Wave Number Pattern","Snake Number Pattern","Diagonal Number Pattern","X-Shaped Number Pattern","Number Cross Pattern","Symmetrical Number Diamond","Mixed Increasing-Decreasing Number Pattern","Alternating 0 and 1 Pattern","Checkerboard Number Pattern","Butterfly Number Pattern","Hollow Butterfly Number Pattern","Complex Number Matrix Pattern"
+];
+const numberPatternQuestions = [
+  'Write a C program to print only one number, 1.',
+  'Write a C program to print the numbers 1 to 5 in a single horizontal line.',
+  'Write a C program to print the numbers 1 to 5 vertically, one number on each line.',
+  'Write a C program to print a 5 × 5 solid square in which each row contains its row number.',
+  'Write a C program to print a 5 × 5 hollow square, displaying the row number only along the boundary.',
+  'Write a C program to print a right-angled triangle with 1 repeated in the first row, 2 repeated in the second row, and so on.',
+  'Write a C program to print a right-angled triangle whose numbers increase from 1 in every row.',
+  'Write a C program to print an inverted number triangle whose rows decrease from 5 to 1.',
+  "Write a C program to print a right-angled triangle in which every number in a row is the same as that row's number.",
+  'Write a C program to print a right-angled triangle in which each column position determines the number displayed.',
+  'Write a C program to print a right-aligned number triangle, with each row beginning at the correct position and containing increasing numbers.',
+  'Write a C program to print an inverted right-aligned number triangle, reducing the number of values in each row.',
+  'Write a C program to print a left-aligned number triangle with the numbers arranged from 1 upward in each row.',
+  'Write a C program to print an inverted left-aligned number triangle with one fewer number in each successive row.',
+  'Write a C program to print a half-pyramid of numbers, increasing the row width from 1 to 5.',
+  'Write a C program to print an inverted half-pyramid of numbers, decreasing the row width from 5 to 1.',
+  'Write a C program to print a pyramid in which every number in a row is repeated across that row.',
+  'Write a C program to print a centered number pyramid with increasing values moving outward from the center.',
+  'Write a C program to print a centered number pyramid with decreasing values moving outward from the center.',
+  'Write a C program to print an inverted centered number pyramid, starting wide and narrowing toward the bottom.',
+  "Write a C program to print Floyd's triangle, filling consecutive numbers row by row starting from 1.",
+  "Write a C program to print a reverse Floyd's triangle using consecutive numbers arranged in decreasing row lengths.",
+  'Write a C program to print a continuous number triangle in which counting continues from one row to the next.',
+  'Write a C program to print a 5 × 5 number rectangle with consecutive values across each row.',
+  'Write a C program to print a hollow number rectangle, showing numbers only on its outer boundary.',
+  'Write a C program to print a centered number pyramid with matching numbers on both sides of each row.',
+  'Write a C program to print an inverted centered number pyramid with matching numbers on both sides of each row.',
+  'Write a C program to print a palindromic number triangle, where each row increases to its center and then decreases.',
+  'Write a C program to print a centered palindromic number pyramid, with each row reading the same from left to right and right to left.',
+  'Write a C program to print a number diamond that expands to its widest row and then contracts symmetrically.',
+  'Write a C program to print a hollow right-angled number triangle, displaying values along its two sloping edges and base.',
+  'Write a C program to print a hollow centered number pyramid, displaying numbers only along its outline.',
+  "Write a C program to print a hollow number diamond, displaying values only on the diamond's boundary.",
+  'Write a C program to print a number butterfly pattern with two expanding wings and two contracting wings.',
+  'Write a C program to print a number hourglass pattern, wide at the top and bottom with a narrow middle.',
+  'Write a C program to print a number sandglass pattern, narrowing toward the center and widening again.',
+  'Write a C program to print a slanted number rhombus with equal-length rows.',
+  'Write a C program to print a number parallelogram with each row shifted horizontally.',
+  "Write a C program to print Pascal's triangle, where each inner value is the sum of the two values directly above it.",
+  'Write a C program to print a binary number triangle using alternating 0s and 1s in successive positions.',
+  'Write a C program to print a concentric number square, with the outer layer showing the largest value and values decreasing toward the center.',
+  'Write a C program to print a square number pattern whose values are arranged in a clockwise spiral.',
+  'Write a C program to print a zigzag number pattern, placing values along alternating rows.',
+  'Write a C program to print a wave number pattern, arranging values so they rise and fall across the rows.',
+  'Write a C program to print a snake number pattern, reversing the direction of numbering in alternate rows.',
+  'Write a C program to print numbers only along the main diagonal of a square matrix.',
+  'Write a C program to print an X-shaped number pattern, placing numbers on both diagonals of a square.',
+  'Write a C program to print a number cross pattern, placing values along the middle row and middle column.',
+  'Write a C program to print a symmetrical number diamond with matching values on its left and right sides.',
+  'Write a C program to print a number pattern in which values increase toward the middle and decrease symmetrically afterward.',
+  'Write a C program to print a pattern of alternating 0s and 1s, changing the value at every position.',
+  'Write a C program to print a checkerboard of 0s and 1s, with adjacent positions containing opposite values.',
+  'Write a C program to print a butterfly-shaped number pattern with mirrored upper and lower wings.',
+  'Write a C program to print a hollow butterfly number pattern, displaying numbers along the outer edges of its wings.',
+  'Write a C program to print a complex number matrix using a distinct number arrangement across its rows and columns.'
+];
+function numberLevel(index){return index<10?1:index<20?2:index<30?3:index<40?4:5;}
+function numberCell(id,r,c,n){
+  const m=Math.floor(n/2), d=Math.abs(c-m), edge=r===0||r===n-1||c===0||c===n-1;
+  switch(id){
+    case 1:return r===0&&c===0?1:null;
+    case 2:return r===0?c+1:null;
+    case 3:return c===0?r+1:null;
+    case 4:return r+1;
+    case 5:return edge?r+1:null;
+    case 6:return c<=r?r+1:null;
+    case 7:return c<=r?c+1:null;
+    case 8:return c<n-r?n-r-c:null;
+    case 9:return c<=r?r+1:null;
+    case 10:return c<=r?c+1:null;
+    case 11:return c>=n-1-r?c-(n-1-r)+1:null;
+    case 12:return c>=r?c-r+1:null;
+    case 13:return c>=n-1-r?c-(n-1-r)+1:null;
+    case 14:return c<n-r?n-r-c:null;
+    case 15:return c<=r?c+1:null;
+    case 16:return c<n-r?n-r-c:null;
+    case 17:return c<=r?r+1:null;
+    case 18:return Math.abs(c-m)<=r?r+1:null;
+    case 19:return Math.abs(c-m)<=n-1-r?n-r:null;
+    case 20:return Math.abs(c-m)<=n-1-r?c-(m-(n-1-r))+1:null;
+    case 21:{let v=r*(r+1)/2+c+1;return c<=r?v:null;}
+    case 22:{let v=n*(n+1)/2-r*(r+1)/2-c;return c<=r?v:null;}
+    case 23:return c<=r?c+1:null;
+    case 24:return c+1;
+    case 25:return edge?c+1:null;
+    case 26:return Math.abs(c-m)<=r?Math.abs(c-m)+1:null;
+    case 27:return Math.abs(c-m)<=n-1-r?Math.abs(c-m)+1:null;
+    case 28:return c<=r?Math.min(c+1,r-c+1):null;
+    case 29:return d<=r?Math.abs(c-m)+1:null;
+    case 30:return Math.abs(c-m)<= (r<=m?r:2*m-r)?Math.abs(c-m)+1:null;
+    case 31:return c<=r&&(c===0||c===r)?r+1:null;
+    case 32:return d<=r&&(d===r||r===n-1)?d+1:null;
+    case 33:return d<=(r<=m?r:2*m-r)&&(d===(r<=m?r:2*m-r)||r===0||r===n-1)?d+1:null;
+    case 34:return c<=r||c>=n-1-r?(Math.min(c,n-1-c)+1):null;
+    case 35:return d<=n-1-r?d+1:null;
+    case 36:return d<= (r<=m?m-r:r-m)?d+1:null;
+    case 37:return c>=r?c-r+1:null;
+    case 38:return c>=r?c-r+1:null;
+    case 39:{let v=1;for(let k=0;k<=c;k++){let a=1;for(let j=1;j<=k;j++)a=a*(r-j+1)/j;v=a;}return c<=r?v:null;}
+    case 40:return c<=r?(c%2===0?1:0):null;
+    case 41:return Math.min(r,c,n-1-r,n-1-c)+1;
+    case 42:return Math.min(r,c,n-1-r,n-1-c)+1;
+    case 43:return (r%2===0?(c===0||c===n-1? r+1:null):(c===m?r+1:null));
+    case 44:return c===m? r+1:null;
+    case 45:return r%2===0?c+1:n-c;
+    case 46:return r===c?r+1:null;
+    case 47:return r===c||r+c===n-1?r+1:null;
+    case 48:return r===m||c===m?r+1:null;
+    case 49:return d<=(r<=m?r:2*m-r)?d+1:null;
+    case 50:return c<=r?(c+1):null;
+    case 51:return (r+c)%2===0?1:0;
+    case 52:return (r+c)%2===0?1:0;
+    case 53:return c<=r||c>=n-1-r?Math.min(c,n-1-c)+1:null;
+    case 54:return (c<=r||c>=n-1-r)&&(c===0||c===n-1||r===n-1)?1:null;
+    case 55:return (r+c)%2===0?r+1:c+1;
+    default:return null;
+  }
+}
+function getNumberPatternOutput(id,n=5){
+  let rows=n,cols=n;
+  if(id===1)rows=cols=1;
+  if(id===2)rows=1;
+  if(id===3)cols=1;
+  if([18,19,20,26,27,29,30,32,33,34,35,36,49,53,54].includes(id)){rows=2*n-1;cols=2*n-1;}
+  const lines=[];
+  for(let r=0;r<rows;r++){
+    const cells=[];
+    for(let c=0;c<cols;c++){
+      const v=numberCell(id,r,c,n);
+      cells.push(v===null?' ':String(v));
+    }
+    lines.push(cells.join(' ').replace(/\s+$/,''));
+  }
+  return lines.join('\n');
+}
+function getNumberPatternCCode(id){
+  if(id === 1){
+    return `#include <stdio.h>
+
+int main()
+{
+    printf("1");
+
+    return 0;
+}`;
+  }
+
+  if(id === 2){
+    return `#include <stdio.h>
+
+int main()
+{
+    for (int i = 1; i <= 5; i++)
+    {
+        printf("%d ", i);
+    }
+
+    return 0;
+}`;
+  }
+
+  if(id === 3){
+    return `#include <stdio.h>
+
+int main()
+{
+    for (int i = 1; i <= 5; i++)
+    {
+        printf("%d\\n", i);
+    }
+
+    return 0;
+}`;
+  }
+
+  const conditions={
+    4:'1',
+    5:'i == 0 || i == n - 1 || j == 0 || j == n - 1',
+    6:'j <= i',
+    7:'j <= i',
+    8:'j < n - i',
+    9:'j <= i',
+    10:'j <= i',
+    11:'j >= n - 1 - i',
+    12:'j >= i',
+    13:'j >= n - 1 - i',
+    14:'j < n - i',
+    15:'j <= i',
+    16:'j < n - i',
+    17:'j <= i',
+    18:'(j >= n / 2 ? j - n / 2 : n / 2 - j) <= i',
+    19:'(j >= n / 2 ? j - n / 2 : n / 2 - j) <= n - 1 - i',
+    20:'(j >= n / 2 ? j - n / 2 : n / 2 - j) <= n - 1 - i',
+    21:'j <= i',
+    22:'j <= i',
+    23:'j <= i',
+    24:'1',
+    25:'i == 0 || i == n - 1 || j == 0 || j == n - 1',
+    26:'(j >= n / 2 ? j - n / 2 : n / 2 - j) <= i',
+    27:'(j >= n / 2 ? j - n / 2 : n / 2 - j) <= n - 1 - i',
+    28:'j <= i',
+    29:'(j >= n / 2 ? j - n / 2 : n / 2 - j) <= i',
+    30:'(j >= n / 2 ? j - n / 2 : n / 2 - j) <= (i <= n / 2 ? i : n - 1 - i)',
+    31:'j <= i && (j == 0 || j == i)',
+    32:'(j >= n / 2 ? j - n / 2 : n / 2 - j) <= i && ((j >= n / 2 ? j - n / 2 : n / 2 - j) == i || i == n - 1)',
+    33:'(j >= n / 2 ? j - n / 2 : n / 2 - j) <= (i <= n / 2 ? i : n - 1 - i) && ((j >= n / 2 ? j - n / 2 : n / 2 - j) == (i <= n / 2 ? i : n - 1 - i) || i == 0 || i == n - 1)',
+    34:'j <= i || j >= n - 1 - i',
+    35:'(j >= n / 2 ? j - n / 2 : n / 2 - j) <= n - 1 - i',
+    36:'(j >= n / 2 ? j - n / 2 : n / 2 - j) <= (i <= n / 2 ? n / 2 - i : i - n / 2)',
+    37:'j >= i',
+    38:'j >= i',
+    39:'j <= i',
+    40:'j <= i',
+    41:'1',
+    42:'1',
+    43:'i % 2 == 0 ? (j == 0 || j == n - 1) : j == n / 2',
+    44:'j == n / 2',
+    45:'1',
+    46:'i == j',
+    47:'i == j || i + j == n - 1',
+    48:'i == n / 2 || j == n / 2',
+    49:'(j >= n / 2 ? j - n / 2 : n / 2 - j) <= (i <= n / 2 ? i : n - 1 - i)',
+    50:'j <= i',
+    51:'(i + j) % 2 == 0',
+    52:'(i + j) % 2 == 0',
+    53:'j <= i || j >= n - 1 - i',
+    54:'(j <= i || j >= n - 1 - i) && (j == 0 || j == n - 1 || i == n - 1)',
+    55:'1'
+  };
+
+  let value='i + 1';
+  if([4,5,24,25,41,42,43,44,45,46,47,48,49,50,53,54,55].includes(id)) value='i + j + 1';
+  if([7,10,13,28,39,40].includes(id)) value='j + 1';
+  if([6,9,17].includes(id)) value='i + 1';
+  if([18,19,20,26,27,29,30,32,33,34,35,36,37,38].includes(id)) value='(j >= n / 2 ? j - n / 2 : n / 2 - j) + 1';
+  if([21,23].includes(id)) value='i * (i + 1) / 2 + j + 1';
+  if(id===22) value='n * (n + 1) / 2 - i * (i + 1) / 2 - j';
+  if(id===51||id===52) value='(i + j) % 2';
+  if(id===39) value='1';
+
+  const wide=[18,19,20,26,27,29,30,32,33,34,35,36,49,53,54].includes(id);
+  const rowLimit=wide?'2 * n - 1':'n';
+  const columnLimit=(id===2?'n':id===3?'1':wide?'2 * n - 1':'n');
+
+  return `#include <stdio.h>
+
+int main()
+{
+    int n = 5;
+
+    for (int i = 0; i < ${rowLimit}; i++)
+    {
+        for (int j = 0; j < ${columnLimit}; j++)
+        {
+            if (${conditions[id]})
+                printf("%d ", ${value});
+            else
+                printf("  ");
+        }
+        printf("\\\\n");
+    }
+
+    return 0;
+}`;
+}
+function buildPatternsNav(){
+  return `<button type="button" class="active" data-pattern-type="star" onclick="switchPatternType('star')"><span class="nav-number">01</span><span>Basic Star Patterns</span></button><button type="button" data-pattern-type="number" onclick="switchPatternType('number')"><span class="nav-number">02</span><span>Number Patterns</span></button>`;
+}
+function switchPatternType(type){
+  activePatternType=type;
+  if(type==='number') renderNumberPatternsBook(); else renderPatternsBook();
+  window.scrollTo(0,0);
+}
+let activePatternType='star';
+function renderNumberPatternsBook(){
+  document.getElementById('subjectLabel').textContent='Patterns';
+  document.getElementById('sideSubject').textContent='02';
+  document.getElementById('sideTitle').textContent='Number Patterns';
+  document.getElementById('sideNav').innerHTML=buildPatternsNav();
+  document.getElementById('bookContent').innerHTML=`
+    <div class="page-heading"><h1>Number Patterns</h1><p>Practice C number patterns with questions, example outputs and programs.</p></div>
+    <div class="pattern-toolbar"><input type="search" id="numberPatternSearch" placeholder="Search number patterns..." aria-label="Search number patterns" oninput="filterNumberPatterns()"><button type="button" class="pattern-filter-btn" onclick="toggleNumberPatternFilter()">Filter</button></div>
+    <div class="pattern-filter-panel hidden" id="numberPatternFilterPanel"><div class="pattern-filter-field"><label for="numberPatternLevel">Level</label><select id="numberPatternLevel" onchange="filterNumberPatterns()"><option value="all">All levels</option><option value="1">Level 1 – Very Basic</option><option value="2">Level 2 – Basic Number Patterns</option><option value="3">Level 3 – Intermediate</option><option value="4">Level 4 – Advanced</option><option value="5">Level 5 – Hard &amp; Tricky</option></select></div><button type="button" onclick="resetNumberPatternFilters()">Reset filters</button></div>
+    <div id="sections">${numberPatternNames.map((name,i)=>`${i%10===0?`<div class="section-head number-level-heading" data-level-heading="${numberLevel(i)}"><span class="section-no">LEVEL ${numberLevel(i)}</span><h2>${['Level 1 – Very Basic','Level 2 – Basic Number Patterns','Level 3 – Intermediate','Level 4 – Advanced','Level 5 – Hard & Tricky'][numberLevel(i)-1]}</h2></div>`:''}<section class="section pattern-section" id="number-section-${i}" data-search="${esc((name+' '+numberPatternQuestions[i]).toLowerCase())}"><div class="section-head"><span class="section-no">${String(i+1).padStart(2,'0')}</span><h2>${esc(name)}</h2></div><div class="paper pattern-question"><div class="subhead">QUESTION</div><p>${esc(numberPatternQuestions[i])}</p></div><div class="paper pattern-output"><div class="subhead">EXAMPLE OUTPUT</div><pre class="code code-block">${esc(getNumberPatternOutput(i+1,5))}</pre></div><div class="pattern-code-area"><button type="button" class="show-code-btn" id="number-code-button-${i}" onclick="toggleNumberPatternCode(${i})">Show Code</button><pre class="code code-block pattern-code hidden" id="number-code-${i}">${highlightCCode(getNumberPatternCCode(i+1))}</pre></div></section>`).join('')}</div><div class="empty hidden" id="numberNoResults">No matching patterns.</div>`;
+  document.querySelectorAll('#sideNav [data-pattern-type]').forEach(b=>b.classList.toggle('active',b.dataset.patternType==='number'));
+  if(sectionObserver)sectionObserver.disconnect();
+  const sections=[...document.querySelectorAll('#sections .section')];
+  sectionObserver=new IntersectionObserver(entries=>{const visible=entries.filter(x=>x.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);if(visible.length){const i=sections.indexOf(visible[0].target);if(i>=0)setPatternActiveTopic(i);}}, {root:null,rootMargin:'-100px 0px -65% 0px',threshold:0});
+  sections.forEach(section=>sectionObserver.observe(section));
+}
+function toggleNumberPatternCode(i){const box=document.getElementById('number-code-'+i),btn=document.getElementById('number-code-button-'+i);if(!box||!btn)return;const opening=box.classList.contains('hidden');box.classList.toggle('hidden',!opening);btn.textContent=opening?'Hide Code':'Show Code';}
+function toggleNumberPatternFilter(){document.getElementById('numberPatternFilterPanel')?.classList.toggle('hidden');}
+function filterNumberPatterns(){
+  const q=(document.getElementById('numberPatternSearch')?.value||'').toLowerCase().trim();
+  const level=document.getElementById('numberPatternLevel')?.value||'all';
+  let shown=0;
+  numberPatternNames.forEach((name,i)=>{
+    const el=document.getElementById('number-section-'+i); if(!el)return;
+    const visible=(el.dataset.search||name).includes(q)&&(level==='all'||String(numberLevel(i))===level);
+    el.style.display=visible?'':'none'; if(visible)shown++;
+  });
+  document.querySelectorAll('[data-level-heading]').forEach(heading=>{
+    const group=heading.dataset.levelHeading;
+    const hasVisible=numberPatternNames.some((name,i)=>String(numberLevel(i))===group&&document.getElementById('number-section-'+i)?.style.display!=='none');
+    heading.style.display=hasVisible?'':'none';
+  });
+  document.getElementById('numberNoResults')?.classList.toggle('hidden',shown!==0);
+}
+function resetNumberPatternFilters(){const q=document.getElementById('numberPatternSearch'),l=document.getElementById('numberPatternLevel');if(q)q.value='';if(l)l.value='all';filterNumberPatterns();}
+
+function togglePatternCode(index){
+  const codeBox=document.getElementById('pattern-code-'+index);
+  const button=document.getElementById('pattern-code-button-'+index);
+  if(!codeBox || !button) return;
+  const opening=codeBox.classList.contains('hidden');
+  codeBox.classList.toggle('hidden',!opening);
+  button.textContent=opening?'Hide Code':'Show Code';
+}
+
+
+/* Escape and colorize C source before inserting it into the code panel. */
+function highlightCCode(source){
+  const tokenPattern=/(\/\*[\s\S]*?\*\/|\/\/[^\n]*|#[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:int|char|float|double|void|long|short|signed|unsigned|const|static|struct|return|if|else|for|while|do|switch|case|break|continue|sizeof)\b|\b(?:printf|putchar|puts|scanf|main)\b|\b\d+(?:\.\d+)?\b)/g;
+  let html='';let last=0;let match;
+  while((match=tokenPattern.exec(source))!==null){
+    html+=esc(source.slice(last,match.index));
+    const token=match[0];let cls='';
+    if(token.startsWith('#')) cls='c-preprocessor';
+    else if(token.startsWith('/*')||token.startsWith('//')) cls='c-comment';
+    else if(token.startsWith('"')||token.startsWith("'")) cls='c-string';
+    else if(/^(int|char|float|double|void|long|short|signed|unsigned)$/.test(token)) cls='c-type';
+    else if(/^(printf|putchar|puts|scanf|main)$/.test(token)) cls='c-function';
+    else if(/^\d/.test(token)) cls='c-number';
+    else cls='c-keyword';
+    html+=`<span class="${cls}">${esc(token)}</span>`;
+    last=tokenPattern.lastIndex;
+  }
+  return html+esc(source.slice(last));
+}
+
+function renderPatternsBook(){
+  document.getElementById('subjectLabel').textContent='Patterns';
+  document.getElementById('sideSubject').textContent='02';
+  document.getElementById('sideTitle').textContent='Basic Star Patterns';
+  document.getElementById('sideNav').innerHTML=buildPatternsNav();
+  document.querySelectorAll('#sideNav [data-pattern-type]').forEach(b=>b.classList.toggle('active',b.dataset.patternType==='star'));
+  document.getElementById('bookContent').innerHTML=`
+    <div class="page-heading"><h1>Basic Star Patterns</h1><p>Practice C star patterns with questions, example outputs and programs.</p></div>
+    <div class="pattern-toolbar">
+      <input type="search" id="patternSearch" placeholder="Find a pattern..." aria-label="Find a pattern" oninput="filterPatterns()">
+      <button type="button" class="pattern-filter-btn" onclick="togglePatternFilter()">Filter</button>
+    </div>
+    <div class="pattern-filter-panel hidden" id="patternFilterPanel">
+      <div class="pattern-filter-field"><label for="patternLevel">Level</label><select id="patternLevel" onchange="filterPatterns()"><option value="all">All levels</option><option value="1">Level 1 – Very Basic</option><option value="2">Level 2 – Basic Triangles</option><option value="3">Level 3 – Intermediate Patterns</option><option value="4">Level 4 – Advanced Patterns</option><option value="5">Level 5 – Hard &amp; Tricky Patterns</option></select></div>
+      <button type="button" onclick="resetPatternFilters()">Reset filters</button>
+    </div>
+    <div id="sections">${patternNames.map((name,i)=>`${[0,11,21,31,41].includes(i)?`<div class="section-head number-level-heading" data-star-level-heading="${getPatternLevelNumber(i)}"><span class="section-no">LEVEL ${getPatternLevelNumber(i)}</span><h2>${esc(getPatternLevel(i))}</h2></div>`:''}<section class="section pattern-section" id="section-${i}" data-search="${esc((name+' '+getPatternLevel(i)).toLowerCase())}">
+      <div class="section-head"><span class="section-no">${String(i+1).padStart(2,'0')}</span><h2>${esc(name)}</h2></div>
+      <div class="paper pattern-question"><div class="subhead">QUESTION</div><p>${i===0?'Write a C program to print a single asterisk (*).':`Write a C program to print the ${esc(name)} pattern using asterisks (*).`}</p></div>
+      <div class="paper pattern-output"><div class="subhead">EXAMPLE OUTPUT</div><pre class="code code-block">${esc(getPatternOutput(i+1,5))}</pre></div>
+      <div class="pattern-code-area"><button type="button" class="show-code-btn" id="pattern-code-button-${i}" onclick="togglePatternCode(${i})">Show Code</button><pre class="code code-block pattern-code hidden" id="pattern-code-${i}">${highlightCCode(getPatternCCode(i+1))}</pre></div>
+    </section>`).join('')}</div>
+    <div class="empty hidden" id="noResults">No matching patterns.</div>`;
+  document.querySelectorAll('#sideNav [data-section-index]').forEach(button=>button.addEventListener('click',()=>{
+    const index=Number(button.dataset.sectionIndex),section=document.getElementById('section-'+index);
+    if(section){closeMobileMenu();section.scrollIntoView({behavior:'smooth',block:'start'});setPatternActiveTopic(index);}
+  }));
+  if(sectionObserver)sectionObserver.disconnect();
+  const sections=[...document.querySelectorAll('#sections .section')];
+  sectionObserver=new IntersectionObserver(entries=>{
+    const visible=entries.filter(x=>x.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
+    if(visible.length){const i=sections.indexOf(visible[0].target);if(i>=0)setPatternActiveTopic(i);}
+  },{root:null,rootMargin:'-100px 0px -65% 0px',threshold:0});
+  sections.forEach(section=>sectionObserver.observe(section));
+}
+
+function setPatternActiveTopic(index){
+  document.querySelectorAll('#sideNav [data-section-index]').forEach(button=>button.classList.toggle('active',Number(button.dataset.sectionIndex)===index));
+}
+function togglePatternFilter(){document.getElementById('patternFilterPanel')?.classList.toggle('hidden');}
+function filterPatterns(){
+  const search=(document.getElementById('patternSearch')?.value||'').toLowerCase().trim();
+  const level=document.getElementById('patternLevel')?.value||'all';
+  let shown=0;
+  patternNames.forEach((name,index)=>{
+    const section=document.getElementById('section-'+index);if(!section)return;
+    const searchable=(section.dataset.search||name).toLowerCase();
+    const visible=searchable.includes(search)&&(level==='all'||getPatternLevelNumber(index)===level);
+    section.style.display=visible?'':'none';if(visible)shown++;
+  });
+  document.querySelectorAll('[data-star-level-heading]').forEach(heading=>{
+    const group=heading.dataset.starLevelHeading;
+    const hasVisible=patternNames.some((name,index)=>getPatternLevelNumber(index)===group&&document.getElementById('section-'+index)?.style.display!=='none');
+    heading.style.display=hasVisible?'':'none';
+  });
+  document.getElementById('noResults')?.classList.toggle('hidden',shown!==0);
+}
+function resetPatternFilters(){
+  const search=document.getElementById('patternSearch');const level=document.getElementById('patternLevel');
+  if(search)search.value='';if(level)level.value='all';filterPatterns();
+}
+
 </script>
 </body>
 </html>
